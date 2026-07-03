@@ -1,843 +1,1893 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lumina Rental — Sewa Lampu</title>
-<meta name="description" content="Sewa peralatan lighting untuk acara, produksi, studio & konser. Pengiriman cepat, harga terjangkau, teknisi berpengalaman.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --cream:#FAFAF7;--cream2:#F4F3EE;--cream3:#ECEAE2;
-  --dark:#0F0F0D;--dark2:#1A1A17;--dark3:#252520;
-  --gold:#C9A84C;--gold2:#E8C97A;--gold3:#8B6B2A;
-  --text:#1A1A17;--text2:#4A4A42;--text3:#7A7A6E;
-  --white:#FFFFFF;
-  --radius-sm:8px;--radius-md:14px;--radius-lg:20px;--radius-xl:28px;
-  --shadow-card:0 2px 20px rgba(15,15,13,0.08),0 1px 4px rgba(15,15,13,0.04);
-  --shadow-hover:0 8px 40px rgba(15,15,13,0.15),0 2px 8px rgba(15,15,13,0.06);
-  --transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sewa Lampu & Lighting Jogja Murah | Lumina Rental Yogyakarta</title>
+  <meta name="description"
+    content="Pusat sewa lampu sorot dan lighting murah di Jogja / Yogyakarta untuk event, panggung, studio, dan wedding. Lengkap, siap antar, dan pasang. Booking sekarang!">
+  <meta name="keywords"
+    content="sewa lampu jogja, sewa lighting jogja, rental lampu jogja, sewa lampu sorot jogja, sewa lighting murah yogyakarta, rental lighting panggung jogja, sewa lampu yogyakarta, lumina rental">
+  <meta name="author" content="Lumina Rental">
+  <meta property="og:title" content="Sewa Lampu & Lighting Jogja Murah | Lumina Rental">
+  <meta property="og:description"
+    content="Pusat sewa lampu sorot dan lighting murah di Jogja. Lengkap untuk panggung, studio, dan event. Siap antar dan pasang!">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sewalampusorotjogja.com/">
+  <meta property="og:image" content="https://sewalampusorotjogja.com/resource/sorot_500.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sewalampusorotjogja.com/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Lumina Rental",
+  "image": "https://sewalampusorotjogja.com/resource/sorot_500.jpeg",
+  "@id": "https://sewalampusorotjogja.com/",
+  "url": "https://sewalampusorotjogja.com/",
+  "telephone": "+628995137097",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Yogyakarta",
+    "addressCountry": "ID"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -7.835793,
+    "longitude": 110.402018
+  },
+  "priceRange": "Rp",
+  "description": "Sewa peralatan lighting untuk acara, produksi, studio & konser. Pengiriman cepat, harga terjangkau, teknisi berpengalaman di Yogyakarta."
 }
-html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.6;overflow-x:hidden}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
 
-/* ── NAVBAR ── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  padding:1rem 2rem;
-  display:flex;align-items:center;justify-content:space-between;
-  transition:var(--transition);
-  background:rgba(250,250,247,0.88);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(201,168,76,0.15);
-  padding:0.75rem 2rem;
-  box-shadow:0 2px 20px rgba(15,15,13,0.06);
-}
-nav.scrolled{
-  background:rgba(250,250,247,0.88);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(201,168,76,0.15);
-  padding:0.75rem 2rem;
-  box-shadow:0 2px 20px rgba(15,15,13,0.06);
-}
-.nav-logo{
-  font-family:'Playfair Display',serif;
-  font-size:1.5rem;font-weight:700;
-  color:var(--dark);letter-spacing:-0.02em;
-  text-decoration:none;transition:var(--transition);
-  display:flex;align-items:center;gap:0.5rem;
-}
-nav.scrolled .nav-logo{color:var(--dark)}
-.nav-logo span{color:var(--gold2)}
-nav.scrolled .nav-logo span{color:var(--gold)}
-.nav-links{display:flex;align-items:center;gap:2rem}
-.nav-links a{
-  text-decoration:none;font-size:0.875rem;font-weight:500;
-  color:var(--text2);transition:var(--transition);letter-spacing:0.01em;
-}
-nav.scrolled .nav-links a{color:var(--text2)}
-.nav-links a:hover{color:var(--gold2)}
-nav.scrolled .nav-links a:hover{color:var(--gold)}
-.nav-cta{
-  background:var(--gold);color:var(--dark);
-  padding:0.5rem 1.25rem;border-radius:50px;
-  font-size:0.8rem;font-weight:600;text-decoration:none;
-  transition:var(--transition);border:none;cursor:pointer;
-}
-.nav-cta:hover{background:var(--gold2);transform:translateY(-1px);box-shadow:0 4px 12px rgba(201,168,76,0.4)}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
-.hamburger span{display:block;width:22px;height:2px;background:var(--dark);border-radius:2px;transition:var(--transition)}
-nav.scrolled .hamburger span{background:var(--dark)}
-.mobile-menu{
-  display:none;position:fixed;top:0;left:0;right:0;bottom:0;
-  background:var(--dark2);z-index:200;
-  flex-direction:column;align-items:center;justify-content:center;gap:2rem;
-}
-.mobile-menu.open{display:flex}
-.mobile-menu a{
-  font-size:1.5rem;font-weight:600;color:var(--white);
-  text-decoration:none;letter-spacing:-0.01em;transition:var(--transition);
-}
-.mobile-menu a:hover{color:var(--gold2)}
-.mobile-close{
-  position:absolute;top:1.5rem;right:2rem;
-  background:none;border:none;cursor:pointer;
-  font-size:1.5rem;color:var(--white);
-}
+    :root {
+      --cream: #FAFAF7;
+      --cream2: #F4F3EE;
+      --cream3: #ECEAE2;
+      --dark: #0F0F0D;
+      --dark2: #1A1A17;
+      --dark3: #252520;
+      --gold: #C9A84C;
+      --gold2: #E8C97A;
+      --gold3: #8B6B2A;
+      --text: #1A1A17;
+      --text2: #4A4A42;
+      --text3: #7A7A6E;
+      --white: #FFFFFF;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --shadow-card: 0 2px 20px rgba(15, 15, 13, 0.08), 0 1px 4px rgba(15, 15, 13, 0.04);
+      --shadow-hover: 0 8px 40px rgba(15, 15, 13, 0.15), 0 2px 8px rgba(15, 15, 13, 0.06);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-/* ── HERO ── */
-#hero{
-  min-height:100vh;position:relative;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
-}
-.hero-bg{
-  position:absolute;inset:0;
-  background:linear-gradient(135deg,#0F0F0D 0%,#1A1508 40%,#252010 70%,#0F0F0D 100%);
-}
-.hero-overlay{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse at 60% 40%,rgba(201,168,76,0.12) 0%,transparent 60%),
-             radial-gradient(ellipse at 20% 80%,rgba(201,168,76,0.06) 0%,transparent 50%);
-}
-.hero-grid{
-  position:absolute;inset:0;opacity:0.04;
-  background-image:linear-gradient(rgba(201,168,76,1) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(201,168,76,1) 1px,transparent 1px);
-  background-size:60px 60px;
-}
-.hero-lights{position:absolute;inset:0;overflow:hidden}
-.light-beam{
-  position:absolute;width:2px;
-  background:linear-gradient(to bottom,rgba(201,168,76,0.6),transparent);
-  transform-origin:top center;
-  animation:beam 4s ease-in-out infinite alternate;
-}
-.light-beam:nth-child(1){height:280px;top:0;left:25%;animation-delay:0s;animation-duration:3.5s}
-.light-beam:nth-child(2){height:200px;top:0;left:45%;animation-delay:0.8s;animation-duration:4.2s}
-.light-beam:nth-child(3){height:320px;top:0;left:65%;animation-delay:1.6s;animation-duration:3.8s}
-.light-beam:nth-child(4){height:240px;top:0;left:80%;animation-delay:0.4s;animation-duration:4.5s}
-@keyframes beam{0%{opacity:0.3;transform:scaleY(0.8) rotate(-2deg)}100%{opacity:0.8;transform:scaleY(1.1) rotate(2deg)}}
-.hero-glow{
-  position:absolute;width:400px;height:400px;border-radius:50%;
-  background:radial-gradient(circle,rgba(201,168,76,0.15) 0%,transparent 70%);
-  top:10%;right:10%;animation:pulse 6s ease-in-out infinite;
-}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:0.5}50%{transform:scale(1.2);opacity:0.8}}
-.hero-content{
-  position:relative;z-index:2;
-  text-align:center;padding:2rem;max-width:800px;
-}
-.hero-badge{
-  display:inline-block;
-  background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);
-  color:var(--gold2);padding:0.375rem 1rem;border-radius:50px;
-  font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
-  margin-bottom:1.5rem;animation:fadeUp 0.6s ease both;
-}
-.hero-title{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(2.8rem,7vw,5rem);
-  font-weight:700;line-height:1.1;color:var(--white);
-  margin-bottom:1.25rem;animation:fadeUp 0.6s ease 0.1s both;
-}
-.hero-title em{color:var(--gold2);font-style:italic}
-.hero-desc{
-  font-size:1.05rem;color:rgba(255,255,255,0.65);
-  max-width:520px;margin:0 auto 2.5rem;
-  font-weight:400;line-height:1.7;
-  animation:fadeUp 0.6s ease 0.2s both;
-}
-.hero-btns{
-  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
-  animation:fadeUp 0.6s ease 0.3s both;
-}
-.btn-primary{
-  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
-  color:var(--dark);padding:0.875rem 2rem;border-radius:50px;
-  font-weight:700;font-size:0.9rem;text-decoration:none;
-  transition:var(--transition);letter-spacing:0.02em;
-  box-shadow:0 4px 20px rgba(201,168,76,0.3);border:none;cursor:pointer;
-}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,0.4)}
-.btn-secondary{
-  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.25);
-  color:var(--white);padding:0.875rem 2rem;border-radius:50px;
-  font-weight:600;font-size:0.9rem;text-decoration:none;
-  transition:var(--transition);letter-spacing:0.02em;backdrop-filter:blur(10px);
-}
-.btn-secondary:hover{background:rgba(255,255,255,0.15);transform:translateY(-2px)}
-.hero-stats{
-  position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
-  display:flex;gap:3rem;z-index:2;
-  animation:fadeUp 0.6s ease 0.5s both;
-}
-.stat{text-align:center}
-.stat-num{
-  font-family:'Playfair Display',serif;
-  font-size:1.75rem;font-weight:700;color:var(--gold2);display:block;
-}
-.stat-label{font-size:0.75rem;color:rgba(255,255,255,0.5);letter-spacing:0.05em;text-transform:uppercase}
-.hero-scroll{
-  position:absolute;bottom:1.5rem;right:2rem;z-index:2;
-  color:rgba(255,255,255,0.4);font-size:0.7rem;letter-spacing:0.1em;
-  text-transform:uppercase;writing-mode:vertical-rl;
-  display:flex;align-items:center;gap:0.5rem;
-}
-.hero-scroll::after{
-  content:'';display:block;width:1px;height:40px;
-  background:rgba(201,168,76,0.4);animation:scrollLine 2s ease-in-out infinite;
-}
-@keyframes scrollLine{0%,100%{opacity:0.3;transform:scaleY(0.5)}50%{opacity:0.8;transform:scaleY(1)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    html {
+      scroll-behavior: smooth
+    }
 
-/* ── SECTIONS ── */
-section{padding:5rem 2rem}
-.container{max-width:1200px;margin:0 auto}
-.section-header{text-align:center;margin-bottom:3rem}
-.section-label{
-  display:inline-block;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;
-  text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;
-}
-.section-title{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(1.8rem,4vw,2.75rem);font-weight:700;
-  color:var(--dark);line-height:1.2;margin-bottom:1rem;
-}
-.section-desc{font-size:1rem;color:var(--text2);max-width:560px;margin:0 auto}
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden
+    }
 
-/* ── FEATURES STRIP ── */
-#features{background:var(--dark2);padding:3rem 2rem}
-.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem}
-.feature-item{text-align:center;padding:1rem}
-.feature-icon{
-  width:48px;height:48px;border-radius:12px;
-  background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.2);
-  display:flex;align-items:center;justify-content:center;
-  margin:0 auto 1rem;font-size:1.25rem;
-}
-.feature-title{font-size:0.9rem;font-weight:600;color:var(--white);margin-bottom:0.375rem}
-.feature-desc{font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.5}
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+      background: rgba(250, 250, 247, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+      padding: 0.75rem 2rem;
+      box-shadow: 0 2px 20px rgba(15, 15, 13, 0.06);
+    }
 
-/* ── CATALOG ── */
-#catalog{background:var(--cream);padding-top:3rem}
-.catalog-controls{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:2rem;flex-wrap:wrap;gap:1rem;
-}
-.catalog-tabs{display:flex;gap:0.5rem;flex-wrap:wrap}
-.tab-btn{
-  padding:0.5rem 1.25rem;border-radius:50px;
-  border:1px solid var(--cream3);background:var(--white);
-  font-size:0.8rem;font-weight:600;color:var(--text2);
-  cursor:pointer;transition:var(--transition);
-}
-.tab-btn.active,.tab-btn:hover{background:var(--dark);color:var(--white);border-color:var(--dark)}
-.catalog-actions{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap}
-.search-wrap{position:relative;display:flex;align-items:center}
-.search-icon{position:absolute;left:1rem;font-size:0.85rem;color:var(--text3);pointer-events:none}
-.search-input{
-  padding:0.5rem 1rem 0.5rem 2.2rem;border-radius:50px;
-  border:1px solid var(--cream3);background:var(--white);
-  font-size:0.8rem;font-weight:500;color:var(--text);
-  outline:none;transition:var(--transition);width:180px;
-}
-.search-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,0.15)}
-.sort-select{
-  padding:0.5rem 1.5rem 0.5rem 1rem;border-radius:50px;
-  border:1px solid var(--cream3);background:var(--white);
-  font-size:0.8rem;font-weight:500;color:var(--text2);
-  cursor:pointer;font-family:inherit;transition:var(--transition);
-}
-.sort-select:focus{border-color:var(--gold);outline:none}
-.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
-.product-card{
-  background:var(--white);border-radius:var(--radius-lg);
-  overflow:hidden;cursor:pointer;box-shadow:var(--shadow-card);
-  transition:var(--transition);border:1px solid rgba(15,15,13,0.05);position:relative;
-}
-.product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
-.card-img-wrap{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--white)}
-.img-placeholder{
-  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-  font-size:2.5rem;background:var(--white);
-}
-.product-card:hover .card-img-wrap img{transform:scale(1.06)}
-.card-badge{
-  position:absolute;top:0.75rem;left:0.75rem;
-  padding:0.3rem 0.75rem;border-radius:50px;
-  font-size:0.68rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;
-}
-.badge-available{background:rgba(34,197,94,0.12);color:#16a34a;border:1px solid rgba(34,197,94,0.25)}
-.badge-rented{background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2)}
-.card-fav{
-  position:absolute;top:0.75rem;right:0.75rem;
-  width:32px;height:32px;border-radius:50%;
-  background:rgba(255,255,255,0.9);backdrop-filter:blur(8px);
-  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
-  font-size:0.9rem;transition:var(--transition);opacity:0;
-  color:var(--text3);
-}
-.product-card:hover .card-fav,.card-fav.active{opacity:1}
-.card-fav:hover{background:var(--white);transform:scale(1.1)}
-.card-fav.active{color:#ef4444}
-.card-body{padding:1rem 1.1rem 1.2rem}
-.card-cat{font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold3);margin-bottom:0.35rem}
-.card-name{font-weight:700;font-size:0.9rem;color:var(--dark);margin-bottom:0.3rem;line-height:1.3}
-.card-spec{font-size:0.75rem;color:var(--text3);margin-bottom:0.75rem;line-height:1.4}
-.card-footer{display:flex;align-items:center;justify-content:space-between}
-.card-price{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--dark)}
-.card-price span{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.7rem;font-weight:400;color:var(--text3)}
-.card-btn{
-  background:var(--dark);color:var(--white);
-  padding:0.4rem 1rem;border-radius:50px;
-  font-size:0.75rem;font-weight:600;border:none;cursor:pointer;transition:var(--transition);
-}
-.card-btn:hover{background:var(--gold3)}
+    nav.scrolled {
+      background: rgba(250, 250, 247, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+      padding: 0.75rem 2rem;
+      box-shadow: 0 2px 20px rgba(15, 15, 13, 0.06);
+    }
 
-/* ── MODAL ── */
-.modal-overlay{
-  display:none;position:fixed;inset:0;z-index:300;
-  background:rgba(15,15,13,0.75);backdrop-filter:blur(8px);
-  align-items:center;justify-content:center;padding:1rem;
-}
-.modal-overlay.open{display:flex}
-.modal{
-  background:var(--white);border-radius:var(--radius-xl);
-  max-width:860px;width:100%;max-height:90vh;overflow-y:auto;
-  box-shadow:0 25px 80px rgba(15,15,13,0.3);position:relative;
-}
-.modal-close{
-  position:sticky;top:1rem;float:right;margin:1rem 1rem 0 0;
-  width:36px;height:36px;border-radius:50%;
-  background:var(--cream2);border:none;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  font-size:1rem;font-weight:700;color:var(--text2);
-  transition:var(--transition);z-index:2;
-}
-.modal-close:hover{background:var(--dark);color:var(--white)}
-.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.modal-gallery{
-  background:var(--white);border-radius:var(--radius-xl) 0 0 var(--radius-xl);
-  min-height:420px;display:flex;align-items:center;justify-content:center;
-  font-size:5rem;position:relative;overflow:hidden;
-}
-.modal-gallery-glow{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 30%,rgba(201,168,76,0.12),transparent 70%);
-}
-.modal-info{padding:2rem 2rem 2rem 1.5rem}
-.modal-cat{font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem}
-.modal-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--dark);margin-bottom:1rem;line-height:1.2}
-.modal-badge{display:inline-block;padding:0.35rem 0.9rem;border-radius:50px;font-size:0.72rem;font-weight:700;margin-bottom:1.25rem}
-.modal-specs{margin-bottom:1.5rem}
-.modal-spec-row{display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--cream3);font-size:0.82rem}
-.modal-spec-row:last-child{border-bottom:none}
-.spec-key{color:var(--text3)}.spec-val{font-weight:600;color:var(--dark)}
-.modal-price-box{background:var(--cream);border-radius:var(--radius-md);padding:1rem;margin-bottom:1.25rem}
-.modal-price-label{font-size:0.72rem;color:var(--text3);margin-bottom:0.25rem}
-.modal-price{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--dark)}
-.modal-price small{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8rem;font-weight:400;color:var(--text3)}
-.modal-btns{display:flex;gap:0.75rem;flex-direction:column}
-.btn-wa{
-  background:#25D366;color:var(--white);padding:0.875rem;border-radius:50px;
-  font-weight:700;font-size:0.875rem;border:none;cursor:pointer;transition:var(--transition);
-  text-align:center;display:flex;align-items:center;justify-content:center;gap:0.5rem;
-}
-.btn-wa:hover{background:#20BA5A;transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,211,102,0.3)}
-.btn-outline-dark{
-  background:transparent;color:var(--dark);padding:0.75rem;border-radius:50px;
-  font-weight:600;font-size:0.8rem;border:1.5px solid var(--cream3);cursor:pointer;transition:var(--transition);
-}
-.btn-outline-dark:hover{border-color:var(--dark)}
-.related-section{padding:1.5rem 2rem 2rem;border-top:1px solid var(--cream3)}
-.related-title{font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem}
-.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem}
-.related-card{
-  background:var(--white);border-radius:var(--radius-md);
-  padding:0.75rem;cursor:pointer;transition:var(--transition);border:1px solid var(--cream3);
-}
-.related-card:hover{background:var(--cream2);transform:translateY(-2px)}
-.related-emoji{display:flex;align-items:center;justify-content:center;width:60px;height:60px;margin:0 auto 0.4rem;background:var(--white);border-radius:var(--radius-md)}
-.related-name{font-size:0.75rem;font-weight:600;color:var(--dark)}
-.related-price{font-size:0.7rem;color:var(--text3)}
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-/* ── HOW TO RENT ── */
-#how{background:var(--dark2)}
-.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
-.step-card{
-  position:relative;padding:1.75rem;
-  border:1px solid rgba(201,168,76,0.12);border-radius:var(--radius-lg);
-  background:rgba(201,168,76,0.03);transition:var(--transition);
-}
-.step-card:hover{border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.06)}
-.step-num{
-  font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;
-  color:rgba(201,168,76,0.15);position:absolute;top:1rem;right:1.25rem;line-height:1;
-}
-.step-icon{font-size:1.75rem;margin-bottom:1rem}
-.step-title{font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:0.5rem}
-.step-desc{font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.6}
+    nav.scrolled .nav-logo {
+      color: var(--dark)
+    }
 
-/* ── CONTACT ── */
-#contact{background:var(--cream)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.contact-left .section-header{text-align:left;margin-bottom:1.5rem}
-.contact-cards{display:flex;flex-direction:column;gap:1rem}
-.contact-card{
-  display:flex;align-items:center;gap:1rem;
-  background:var(--white);border-radius:var(--radius-md);
-  padding:1rem 1.25rem;border:1px solid var(--cream3);
-  text-decoration:none;transition:var(--transition);cursor:pointer;
-}
-.contact-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-card);border-color:var(--gold)}
-.contact-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
-.contact-icon.wa{background:rgba(37,211,102,0.1)}
-.contact-icon.ig{background:rgba(228,64,95,0.1)}
-.contact-label{font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3)}
-.contact-val{font-size:0.9rem;font-weight:600;color:var(--dark)}
-.contact-right{background:var(--dark2);border-radius:var(--radius-xl);padding:2.5rem;display:flex;flex-direction:column;gap:1.25rem}
-.form-group{display:flex;flex-direction:column;gap:0.4rem}
-.form-label{font-size:0.75rem;font-weight:600;color:rgba(255,255,255,0.5);letter-spacing:0.04em}
-.form-input,.form-textarea{
-  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
-  border-radius:var(--radius-sm);padding:0.75rem 1rem;
-  font-family:inherit;font-size:0.875rem;color:var(--white);transition:var(--transition);resize:none;
-}
-.form-input::placeholder,.form-textarea::placeholder{color:rgba(255,255,255,0.25)}
-.form-input:focus,.form-textarea:focus{outline:none;border-color:rgba(201,168,76,0.4);background:rgba(255,255,255,0.08)}
+    .nav-logo span {
+      color: var(--gold2)
+    }
 
-/* ── LOCATION MAP ── */
-#location{background:var(--dark2)}
-.map-info{display:flex;align-items:center;gap:0.75rem;margin-top:1.5rem;color:rgba(255,255,255,0.5);font-size:0.85rem}
-.map-info a{color:var(--gold2);text-decoration:none;font-weight:600;transition:var(--transition)}
-.map-info a:hover{color:var(--gold)}
-.map-wrapper{border-radius:var(--radius-xl);overflow:hidden;height:400px;border:1px solid rgba(201,168,76,0.15);box-shadow:0 8px 40px rgba(0,0,0,0.3)}
-#map{width:100%;height:100%}
+    nav.scrolled .nav-logo span {
+      color: var(--gold)
+    }
 
-/* ── FOOTER ── */
-footer{background:var(--dark);padding:3rem 2rem 2rem;border-top:1px solid rgba(255,255,255,0.05)}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
-.footer-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:0.75rem}
-.footer-logo span{color:var(--gold2)}
-.footer-tagline{font-size:0.8rem;color:rgba(255,255,255,0.35);line-height:1.6;max-width:240px}
-.footer-socials{display:flex;gap:0.75rem;margin-top:1.25rem}
-.footer-social{
-  width:36px;height:36px;border-radius:50%;
-  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);
-  display:flex;align-items:center;justify-content:center;font-size:0.85rem;
-  cursor:pointer;transition:var(--transition);text-decoration:none;
-}
-.footer-social:hover{background:rgba(201,168,76,0.15);border-color:rgba(201,168,76,0.3)}
-.footer-col-title{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:1rem}
-.footer-links{display:flex;flex-direction:column;gap:0.6rem}
-.footer-links a{font-size:0.82rem;color:rgba(255,255,255,0.5);text-decoration:none;transition:var(--transition)}
-.footer-links a:hover{color:var(--gold2)}
-.footer-bottom{
-  display:flex;align-items:center;justify-content:space-between;
-  padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);
-  font-size:0.75rem;color:rgba(255,255,255,0.25);flex-wrap:wrap;gap:0.5rem;
-}
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem
+    }
 
-/* ── SCROLL ANIMATIONS ── */
-.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
-.fade-in.visible{opacity:1;transform:none}
-.fade-in-delay-1{transition-delay:0.1s}
-.fade-in-delay-2{transition-delay:0.2s}
-.fade-in-delay-3{transition-delay:0.3s}
-.fade-in-delay-4{transition-delay:0.4s}
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text2);
+      transition: var(--transition);
+      letter-spacing: 0.01em;
+    }
 
-/* ── RESPONSIVE ── */
-@media(max-width:1100px){
-  .products-grid{grid-template-columns:repeat(3,1fr)}
-  .footer-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:768px){
-  .nav-links,.nav-cta{display:none}
-  .hamburger{display:flex}
-  .products-grid{grid-template-columns:repeat(2,1fr)}
-  .modal-grid{grid-template-columns:1fr}
-  .modal-gallery{min-height:200px;border-radius:var(--radius-xl) var(--radius-xl) 0 0}
-  .contact-grid{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
-  .hero-stats{gap:2rem;bottom:2rem}
-  .related-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:480px){
-  section{padding:3.5rem 1.25rem}
-  .products-grid{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr}
-  .hero-stats{flex-wrap:wrap;gap:1.5rem;justify-content:center}
-  .related-grid{grid-template-columns:1fr}
-}
-</style>
+    nav.scrolled .nav-links a {
+      color: var(--text2)
+    }
 
-<!-- NAVBAR -->
-<nav id="navbar">
-  <a href="#hero" class="nav-logo">Lumina<span>.</span></a>
-  <div class="nav-links">
-    <a href="#catalog">Produk</a>
-    <a href="#how">Cara Sewa</a>
-    <a href="#contact">Kontak</a>
-    <a href="#location">Lokasi</a>
-  </div>
-  <a href="https://api.whatsapp.com/send?phone=628995137097&text=Hallo%20kak%20mau%20tanya-tanya%20sewa%20lampu" class="nav-cta">Hubungi Kami</a>
-  <div class="hamburger" onclick="toggleMenu()" aria-label="Buka menu">
-    <span></span><span></span><span></span>
-  </div>
-</nav>
+    .nav-links a:hover {
+      color: var(--gold2)
+    }
 
-<!-- MENU MOBILE -->
-<div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-close" onclick="toggleMenu()">✕</button>
-  <a href="#catalog" onclick="toggleMenu()">Produk</a>
-  <a href="#how" onclick="toggleMenu()">Cara Sewa</a>
-  <a href="#contact" onclick="toggleMenu()">Kontak</a>
-  <a href="#location" onclick="toggleMenu()">Lokasi</a>
-  <a href="https://api.whatsapp.com/send?phone=628995137097&text=Hallo%20kak%20mau%20tanya-tanya%20sewa%20lampu" class="btn-primary" onclick="toggleMenu()">Chat WhatsApp</a>
-</div>
+    nav.scrolled .nav-links a:hover {
+      color: var(--gold)
+    }
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-lights">
-    <div class="light-beam"></div>
-    <div class="light-beam"></div>
-    <div class="light-beam"></div>
-    <div class="light-beam"></div>
-  </div>
-  <div class="hero-glow"></div>
-  <div class="hero-content">
-    <div class="hero-badge">✦ Sewa Lighting</div>
-    <h1 class="hero-title">Jadikan Setiap<br><em>Momen</em> Bercahaya</h1>
-    <p class="hero-desc">Peralatan lighting berkualitas tinggi untuk acara, produksi, studio & konser. Sewa harian dengan dukungan teknisi berpengalaman.</p>
-    <div class="hero-btns">
-      <a href="#catalog" class="btn-primary">Lihat Produk</a>
-      <a href="https://api.whatsapp.com/send?phone=628995137097&text=Hallo%20kak%20mau%20tanya-tanya%20sewa%20lampu" class="btn-secondary">💬 Chat WhatsApp</a>
+    .nav-cta {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold2);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(201, 168, 76, 0.4)
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: var(--transition)
+    }
+
+    nav.scrolled .hamburger span {
+      background: var(--dark)
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--dark2);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .mobile-menu.open {
+      display: flex
+    }
+
+    .mobile-menu a {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      transition: var(--transition);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--gold2)
+    }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--white);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0F0F0D 0%, #1A1508 40%, #252010 70%, #0F0F0D 100%);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(201, 168, 76, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(201, 168, 76, 0.06) 0%, transparent 50%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: linear-gradient(rgba(201, 168, 76, 1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 168, 76, 1) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-lights {
+      position: absolute;
+      inset: 0;
+      overflow: hidden
+    }
+
+    .light-beam {
+      position: absolute;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(201, 168, 76, 0.6), transparent);
+      transform-origin: top center;
+      animation: beam 4s ease-in-out infinite alternate;
+    }
+
+    .light-beam:nth-child(1) {
+      height: 280px;
+      top: 0;
+      left: 25%;
+      animation-delay: 0s;
+      animation-duration: 3.5s
+    }
+
+    .light-beam:nth-child(2) {
+      height: 200px;
+      top: 0;
+      left: 45%;
+      animation-delay: 0.8s;
+      animation-duration: 4.2s
+    }
+
+    .light-beam:nth-child(3) {
+      height: 320px;
+      top: 0;
+      left: 65%;
+      animation-delay: 1.6s;
+      animation-duration: 3.8s
+    }
+
+    .light-beam:nth-child(4) {
+      height: 240px;
+      top: 0;
+      left: 80%;
+      animation-delay: 0.4s;
+      animation-duration: 4.5s
+    }
+
+    @keyframes beam {
+      0% {
+        opacity: 0.3;
+        transform: scaleY(0.8) rotate(-2deg)
+      }
+
+      100% {
+        opacity: 0.8;
+        transform: scaleY(1.1) rotate(2deg)
+      }
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 168, 76, 0.15) 0%, transparent 70%);
+      top: 10%;
+      right: 10%;
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.5
+      }
+
+      50% {
+        transform: scale(1.2);
+        opacity: 0.8
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201, 168, 76, 0.15);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      color: var(--gold2);
+      padding: 0.375rem 1rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+
+    .hero-title em {
+      color: var(--gold2);
+      font-style: italic
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      font-weight: 400;
+      line-height: 1.7;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+      color: var(--dark);
+      padding: 0.875rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: var(--transition);
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 20px rgba(201, 168, 76, 0.3);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201, 168, 76, 0.4)
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--white);
+      padding: 0.875rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: var(--transition);
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px)
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 3rem;
+      z-index: 2;
+      animation: fadeUp 0.6s ease 0.5s both;
+    }
+
+    .stat {
+      text-align: center
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--gold2);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.05em;
+      text-transform: uppercase
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 2rem;
+      z-index: 2;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: rgba(201, 168, 76, 0.4);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: scaleY(0.5)
+      }
+
+      50% {
+        opacity: 0.8;
+        transform: scaleY(1)
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 5rem 2rem
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text2);
+      max-width: 560px;
+      margin: 0 auto
+    }
+
+    /* ── FEATURES STRIP ── */
+    #features {
+      background: var(--dark2);
+      padding: 3rem 2rem
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 1rem
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(201, 168, 76, 0.12);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.25rem;
+    }
+
+    .feature-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.375rem
+    }
+
+    .feature-desc {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.5
+    }
+
+    /* ── CATALOG ── */
+    #catalog {
+      background: var(--cream);
+      padding-top: 3rem
+    }
+
+    .catalog-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .catalog-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap
+    }
+
+    .tab-btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      border: 1px solid var(--cream3);
+      background: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text2);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--dark);
+      color: var(--white);
+      border-color: var(--dark)
+    }
+
+    .catalog-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      font-size: 0.85rem;
+      color: var(--text3);
+      pointer-events: none
+    }
+
+    .search-input {
+      padding: 0.5rem 1rem 0.5rem 2.2rem;
+      border-radius: 50px;
+      border: 1px solid var(--cream3);
+      background: var(--white);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text);
+      outline: none;
+      transition: var(--transition);
+      width: 180px;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15)
+    }
+
+    .sort-select {
+      padding: 0.5rem 1.5rem 0.5rem 1rem;
+      border-radius: 50px;
+      border: 1px solid var(--cream3);
+      background: var(--white);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text2);
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .sort-select:focus {
+      border-color: var(--gold);
+      outline: none
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      border: 1px solid rgba(15, 15, 13, 0.05);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover)
+    }
+
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--white)
+    }
+
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      background: var(--white);
+    }
+
+    .product-card:hover .card-img-wrap img {
+      transform: scale(1.06)
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-available {
+      background: rgba(34, 197, 94, 0.12);
+      color: #16a34a;
+      border: 1px solid rgba(34, 197, 94, 0.25)
+    }
+
+    .badge-rented {
+      background: rgba(239, 68, 68, 0.1);
+      color: #dc2626;
+      border: 1px solid rgba(239, 68, 68, 0.2)
+    }
+
+    .card-fav {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      opacity: 0;
+      color: var(--text3);
+    }
+
+    .product-card:hover .card-fav,
+    .card-fav.active {
+      opacity: 1
+    }
+
+    .card-fav:hover {
+      background: var(--white);
+      transform: scale(1.1)
+    }
+
+    .card-fav.active {
+      color: #ef4444
+    }
+
+    .card-body {
+      padding: 1rem 1.1rem 1.2rem
+    }
+
+    .card-cat {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold3);
+      margin-bottom: 0.35rem
+    }
+
+    .card-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--dark);
+      margin-bottom: 0.3rem;
+      line-height: 1.3
+    }
+
+    .card-spec {
+      font-size: 0.75rem;
+      color: var(--text3);
+      margin-bottom: 0.75rem;
+      line-height: 1.4
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--dark)
+    }
+
+    .card-price span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--text3)
+    }
+
+    .card-btn {
+      background: var(--dark);
+      color: var(--white);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .card-btn:hover {
+      background: var(--gold3)
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(15, 15, 13, 0.75);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 80px rgba(15, 15, 13, 0.3);
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 1rem;
+      float: right;
+      margin: 1rem 1rem 0 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--cream2);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text2);
+      transition: var(--transition);
+      z-index: 2;
+    }
+
+    .modal-close:hover {
+      background: var(--dark);
+      color: var(--white)
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0
+    }
+
+    .modal-gallery {
+      background: var(--white);
+      border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .modal-gallery-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(201, 168, 76, 0.12), transparent 70%);
+    }
+
+    .modal-info {
+      padding: 2rem 2rem 2rem 1.5rem
+    }
+
+    .modal-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem
+    }
+
+    .modal-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      line-height: 1.2
+    }
+
+    .modal-badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem
+    }
+
+    .modal-specs {
+      margin-bottom: 1.5rem
+    }
+
+    .modal-spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--cream3);
+      font-size: 0.82rem
+    }
+
+    .modal-spec-row:last-child {
+      border-bottom: none
+    }
+
+    .spec-key {
+      color: var(--text3)
+    }
+
+    .spec-val {
+      font-weight: 600;
+      color: var(--dark)
+    }
+
+    .modal-price-box {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1.25rem
+    }
+
+    .modal-price-label {
+      font-size: 0.72rem;
+      color: var(--text3);
+      margin-bottom: 0.25rem
+    }
+
+    .modal-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--dark)
+    }
+
+    .modal-price small {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text3)
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 0.75rem;
+      flex-direction: column
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: var(--white);
+      padding: 0.875rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-wa:hover {
+      background: #20BA5A;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3)
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--dark);
+      padding: 0.75rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      border: 1.5px solid var(--cream3);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--dark)
+    }
+
+    .related-section {
+      padding: 1.5rem 2rem 2rem;
+      border-top: 1px solid var(--cream3)
+    }
+
+    .related-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 1rem
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem
+    }
+
+    .related-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--cream3);
+    }
+
+    .related-card:hover {
+      background: var(--cream2);
+      transform: translateY(-2px)
+    }
+
+    .related-emoji {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 0.4rem;
+      background: var(--white);
+      border-radius: var(--radius-md)
+    }
+
+    .related-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--dark)
+    }
+
+    .related-price {
+      font-size: 0.7rem;
+      color: var(--text3)
+    }
+
+    /* ── HOW TO RENT ── */
+    #how {
+      background: var(--dark2)
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem
+    }
+
+    .step-card {
+      position: relative;
+      padding: 1.75rem;
+      border: 1px solid rgba(201, 168, 76, 0.12);
+      border-radius: var(--radius-lg);
+      background: rgba(201, 168, 76, 0.03);
+      transition: var(--transition);
+    }
+
+    .step-card:hover {
+      border-color: rgba(201, 168, 76, 0.3);
+      background: rgba(201, 168, 76, 0.06)
+    }
+
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(201, 168, 76, 0.15);
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      line-height: 1;
+    }
+
+    .step-icon {
+      font-size: 1.75rem;
+      margin-bottom: 1rem
+    }
+
+    .step-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem
+    }
+
+    .step-desc {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.6
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--cream)
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center
+    }
+
+    .contact-left .section-header {
+      text-align: left;
+      margin-bottom: 1.5rem
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--cream3);
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+      border-color: var(--gold)
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0
+    }
+
+    .contact-icon.wa {
+      background: rgba(37, 211, 102, 0.1)
+    }
+
+    .contact-icon.ig {
+      background: rgba(228, 64, 95, 0.1)
+    }
+
+    .contact-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text3)
+    }
+
+    .contact-val {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark)
+    }
+
+    .contact-right {
+      background: var(--dark2);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem
+    }
+
+    .form-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.04em
+    }
+
+    .form-input,
+    .form-textarea {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      color: var(--white);
+      transition: var(--transition);
+      resize: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: rgba(255, 255, 255, 0.25)
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: rgba(201, 168, 76, 0.4);
+      background: rgba(255, 255, 255, 0.08)
+    }
+
+    /* ── LOCATION MAP ── */
+    #location {
+      background: var(--dark2)
+    }
+
+    .map-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.85rem
+    }
+
+    .map-info a {
+      color: var(--gold2);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition)
+    }
+
+    .map-info a:hover {
+      color: var(--gold)
+    }
+
+    .map-wrapper {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      height: 400px;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3)
+    }
+
+    #map {
+      width: 100%;
+      height: 100%
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 3rem 2rem 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05)
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2.5rem
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem
+    }
+
+    .footer-logo span {
+      color: var(--gold2)
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.35);
+      line-height: 1.6;
+      max-width: 240px
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem
+    }
+
+    .footer-social {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .footer-social:hover {
+      background: rgba(201, 168, 76, 0.15);
+      border-color: rgba(201, 168, 76, 0.3)
+    }
+
+    .footer-col-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 1rem
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      transition: var(--transition)
+    }
+
+    .footer-links a:hover {
+      color: var(--gold2)
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.25);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    .fade-in-delay-1 {
+      transition-delay: 0.1s
+    }
+
+    .fade-in-delay-2 {
+      transition-delay: 0.2s
+    }
+
+    .fade-in-delay-3 {
+      transition-delay: 0.3s
+    }
+
+    .fade-in-delay-4 {
+      transition-delay: 0.4s
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1100px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media(max-width:768px) {
+
+      .nav-links,
+      .nav-cta {
+        display: none
+      }
+
+      .hamburger {
+        display: flex
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .modal-grid {
+        grid-template-columns: 1fr
+      }
+
+      .modal-gallery {
+        min-height: 200px;
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem
+      }
+
+      .hero-stats {
+        gap: 2rem;
+        bottom: 2rem
+      }
+
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:480px) {
+      section {
+        padding: 3.5rem 1.25rem
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr
+      }
+
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: center
+      }
+
+      .related-grid {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Lumina<span>.</span></a>
+    <div class="nav-links">
+      <a href="#catalog">Produk</a>
+      <a href="#how">Cara Sewa</a>
+      <a href="#contact">Kontak</a>
+      <a href="#location">Lokasi</a>
     </div>
-  </div>
-  <div class="hero-stats">
-    <div class="stat"><span class="stat-num" data-count="200">0</span><span class="stat-label">Produk</span></div>
-    <div class="stat"><span class="stat-num" data-count="500">0</span><span class="stat-label">Acara Sukses</span></div>
-    <div class="stat"><span class="stat-num" data-count="98">0</span><span class="stat-label">Klien Puas %</span></div>
-  </div>
-  <div class="hero-scroll">Gulir</div>
-</section>
-
-<!-- KEUNGGULAN -->
-<section id="features">
-  <div class="container">
-    <div class="features-grid">
-      <div class="feature-item fade-in">
-        <div class="feature-icon">🚚</div>
-        <div class="feature-title">Antar & Pasang Gratis</div>
-        <div class="feature-desc">Pengiriman hari yang sama ke lokasi Anda, termasuk pemasangan alat</div>
-      </div>
-      <div class="feature-item fade-in fade-in-delay-1">
-        <div class="feature-icon">🔧</div>
-        <div class="feature-title">Teknisi Siap Bantu</div>
-        <div class="feature-desc">Tim teknisi berpengalaman siap on-site untuk acara besar Anda</div>
-      </div>
-      <div class="feature-item fade-in fade-in-delay-2">
-        <div class="feature-icon">📅</div>
-        <div class="feature-title">Durasi Fleksibel</div>
-        <div class="feature-desc">Sewa per jam, per hari, atau jangka panjang sesuai kebutuhan</div>
-      </div>
-      <div class="feature-item fade-in fade-in-delay-3">
-        <div class="feature-icon">✅</div>
-        <div class="feature-title">Alat Teruji & Terjamin</div>
-        <div class="feature-desc">Setiap unit diperiksa dan dikalibrasi sebelum dikirim ke Anda</div>
-      </div>
+    <a href="https://api.whatsapp.com/send?phone=628995137097&text=Halo%20kak!%20Mau%20tanya-tanya%20soal%20sewa%20lighting%20nih..."
+      class="nav-cta">Tanya Admin</a>
+    <div class="hamburger" onclick="toggleMenu()" aria-label="Buka menu">
+      <span></span><span></span><span></span>
     </div>
-  </div>
-</section>
+  </nav>
 
-<!-- KATALOG PRODUK -->
-<section id="catalog" style="margin-top:5rem">
-  <div class="container">
-    <div class="section-header fade-in">
-      <div class="section-label">✦ Katalog Peralatan</div>
-      <h2 class="section-title">Pilih Lighting Terbaik<br>untuk Acaramu</h2>
-      <p class="section-desc">Peralatan lighting untuk semua kebutuhan — dari acara intim hingga konser besar.</p>
-    </div>
-    <div class="catalog-controls fade-in">
-      <div class="catalog-tabs" id="catalogTabs">
-        <!-- Dynamic Category Tabs -->
+  <!-- MENU MOBILE -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="toggleMenu()">✕</button>
+    <a href="#catalog" onclick="toggleMenu()">Produk</a>
+    <a href="#how" onclick="toggleMenu()">Cara Sewa</a>
+    <a href="#contact" onclick="toggleMenu()">Kontak</a>
+    <a href="#location" onclick="toggleMenu()">Lokasi</a>
+    <a href="https://api.whatsapp.com/send?phone=628995137097&text=Halo%20kak!%20Mau%20tanya-tanya%20soal%20sewa%20lighting%20nih..."
+      class="btn-primary" onclick="toggleMenu()">Chat Admin</a>
+  </div>
+
+
+
+  <!-- KATALOG PRODUK -->
+  <section id="catalog" style="margin-top:5rem">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label">✦ Koleksi Lampu Kami</div>
+        <h1 class="section-title">Cari Lighting Pas<br>Buat Event Kamu</h1>
+        <p class="section-desc">Dari acara kecil-kecilan sampai panggung gede, semua ada di sini. Yuk, pilih yang kamu
+          butuhin!</p>
       </div>
-      <div class="catalog-actions">
-        <div class="search-wrap">
-          <span class="search-icon">🔍</span>
-          <input type="text" class="search-input" placeholder="Cari lampu..." oninput="handleSearch(this.value)" aria-label="Cari lampu">
+      <div class="catalog-controls fade-in">
+        <div class="catalog-tabs" id="catalogTabs">
+          <!-- Dynamic Category Tabs -->
         </div>
-        <select class="sort-select" onchange="sortProducts(this.value)" aria-label="Urutkan produk">
-          <option value="default">Urutkan: Unggulan</option>
-          <option value="price-asc">Harga: Termurah</option>
-          <option value="price-desc">Harga: Termahal</option>
-          <option value="name">Nama A–Z</option>
-        </select>
+        <div class="catalog-actions">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" placeholder="Cari lampu..." oninput="handleSearch(this.value)"
+              aria-label="Cari lampu">
+          </div>
+          <select class="sort-select" onchange="sortProducts(this.value)" aria-label="Urutkan produk">
+            <option value="default">Urutkan: Paling Favorit</option>
+            <option value="price-asc">Harga: Paling Murah</option>
+            <option value="price-desc">Harga: Paling Mahal</option>
+            <option value="name">Nama A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CARA SEWA -->
+  <section id="how">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label" style="color:var(--gold2)">✦ Gampang & Nggak Ribet</div>
+        <h2 class="section-title" style="color:var(--white)">Cara Sewa</h2>
+        <p class="section-desc" style="color:rgba(255,255,255,0.45)">Cuma butuh beberapa langkah gampang buat nyewa
+          lampu di sini.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card fade-in">
+          <div class="step-num">01</div>
+          <div class="step-icon">🔍</div>
+          <div class="step-title">Pilih Lampu</div>
+          <div class="step-desc">Lihat-lihat dulu katalog kita dan cari lighting yang paling pas buat kebutuhanmu.</div>
+        </div>
+        <div class="step-card fade-in fade-in-delay-1">
+          <div class="step-num">02</div>
+          <div class="step-icon">💬</div>
+          <div class="step-title">Chat Admin</div>
+          <div class="step-desc">Tanya aja via WhatsApp buat cek ketersediaan barang, detail harga, atau sekadar
+            konsultasi santai.</div>
+        </div>
+        <div class="step-card fade-in fade-in-delay-2">
+          <div class="step-num">03</div>
+          <div class="step-icon">📝</div>
+          <div class="step-title">Booking & DP</div>
+          <div class="step-desc">Biar barangnya aman buat tanggal acara kamu, cukup booking dan transfer DP. Aman dan
+            cepat!</div>
+        </div>
+        <div class="step-card fade-in fade-in-delay-3">
+          <div class="step-num">04</div>
+          <div class="step-icon">🚀</div>
+          <div class="step-title">Ambil Barang</div>
+          <div class="step-desc">Tinggal ambil barangnya ke toko, atau kalau mau diantar juga bisa kita obrolin. Lampu
+            siap dipakai!</div>
+        </div>
       </div>
     </div>
-    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-left">
+          <div class="section-header fade-in">
+            <div class="section-label">✦ Yuk Ngobrol</div>
+            <h2 class="section-title">Ada Pertanyaan atau<br>Mau Konsultasi?</h2>
+            <p class="section-desc" style="text-align:left">Nggak perlu sungkan! Tim kita *standby* tiap hari jam 08.00
+              – 21.00 WIB. Tanya-tanya dulu aja, pasti kita balas cepet.</p>
+          </div>
+          <div class="contact-cards fade-in">
+            <a href="https://api.whatsapp.com/send?phone=628995137097&text=Halo%20kak!%20Mau%20tanya-tanya%20soal%20sewa%20lighting%20nih..."
+              class="contact-card">
+              <div class="contact-icon wa">📱</div>
+              <div>
+                <div class="contact-label">WhatsApp</div>
+                <div class="contact-val">0899-5137-097</div>
+              </div>
+            </a>
+            <a href="https://instagram.com/sewalampusorotjogja" class="contact-card">
+              <div class="contact-icon ig">📸</div>
+              <div>
+                <div class="contact-label">Instagram</div>
+                <div class="contact-val">@sewalampusorotjogja</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="contact-right fade-in fade-in-delay-1">
+          <div class="form-group">
+            <label class="form-label" for="contactName">Nama Kamu</label>
+            <input class="form-input" id="contactName" placeholder="cth. Budi Santoso" type="text">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactDate">Tanggal Acara</label>
+            <input class="form-input" id="contactDate" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactNeeds">Kebutuhan Lighting</label>
+            <textarea class="form-textarea" id="contactNeeds" rows="3"
+              placeholder="Ceritakan kebutuhan lighting acara kamu..."></textarea>
+          </div>
+          <button class="btn-wa" onclick="sendContactWhatsApp()">
+            💬 Kirim via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOKASI -->
+  <section id="location">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label" style="color:var(--gold2)">✦ Mampir Yuk</div>
+        <h2 class="section-title" style="color:var(--white)">Lokasi Store Kita</h2>
+        <p class="section-desc" style="color:rgba(255,255,255,0.45)">Kalo kamu mau liat barangnya langsung atau ngobrol
+          asik sama tim kita, mampir aja ke mari!</p>
+      </div>
+      <div class="map-wrapper fade-in">
+        <div id="map"></div>
+      </div>
+      <div class="map-info fade-in">
+        📍 Yogyakarta, Indonesia &nbsp;·&nbsp;
+        <a href="https://www.google.com/maps?q=-7.835793,110.402018" target="_blank" rel="noopener">Buka di Google Maps
+          →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">Lumina<span>.</span></div>
+          <p class="footer-tagline">Solusi lighting untuk acara, produksi, dan studio. Berbasis di Yogyakarta.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigasi</div>
+          <div class="footer-links">
+            <a href="#catalog">Produk</a>
+            <a href="#how">Cara Sewa</a>
+            <a href="#contact">Kontak</a>
+            <a href="#location">Lokasi</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Kategori</div>
+          <div class="footer-links">
+            <a href="#">Lighting Panggung</a>
+            <a href="#">Lampu Studio</a>
+            <a href="#">Dekorasi Ambient</a>
+            <a href="#">Efek Khusus</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Informasi</div>
+          <div class="footer-links">
+            <a href="#">Kebijakan Sewa</a>
+            <a href="#">Pertanyaan Umum</a>
+            <a href="#">Syarat & Ketentuan</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© <span id="currentYear">2025</span> Lumina Rental. Seluruh hak cipta dilindungi.</div>
+        <div>Yogyakarta, Indonesia</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+      <div class="modal-grid" id="modalGrid">
+        <div class="modal-gallery" id="modalGallery">
+          <div class="modal-gallery-glow"></div>
+          <div style="position:relative;z-index:1;font-size:5rem" id="modalEmoji">💡</div>
+        </div>
+        <div class="modal-info">
+          <div class="modal-cat" id="modalCat"></div>
+          <h2 class="modal-name" id="modalName"></h2>
+          <div class="modal-badge" id="modalBadge"></div>
+          <div class="modal-specs" id="modalSpecs"></div>
+          <div class="modal-price-box">
+            <div class="modal-price-label">Harga Sewa</div>
+            <div class="modal-price" id="modalPrice"></div>
+          </div>
+          <div class="modal-btns">
+            <button class="btn-wa" onclick="orderWhatsApp()">💬 Pesan via WhatsApp</button>
+            <button class="btn-outline-dark" onclick="closeModalBtn()">← Kembali ke Katalog</button>
+          </div>
+        </div>
+      </div>
+      <div class="related-section">
+        <div class="related-title">Mungkin Kamu Juga Suka</div>
+        <div class="related-grid" id="relatedGrid"></div>
+      </div>
+    </div>
   </div>
-</section>
 
-<!-- CARA SEWA -->
-<section id="how">
-  <div class="container">
-    <div class="section-header fade-in">
-      <div class="section-label" style="color:var(--gold2)">✦ Mudah & Cepat</div>
-      <h2 class="section-title" style="color:var(--white)">Cara Sewa</h2>
-      <p class="section-desc" style="color:rgba(255,255,255,0.45)">Proses sewa yang simpel dan transparan, dari pilih produk sampai alat terpasang di lokasi.</p>
-    </div>
-    <div class="steps-grid">
-      <div class="step-card fade-in">
-        <div class="step-num">01</div>
-        <div class="step-icon">🔍</div>
-        <div class="step-title">Pilih Produk</div>
-        <div class="step-desc">Jelajahi katalog kami dan temukan peralatan lighting yang cocok untuk acara atau produksi kamu.</div>
-      </div>
-      <div class="step-card fade-in fade-in-delay-1">
-        <div class="step-num">02</div>
-        <div class="step-icon">💬</div>
-        <div class="step-title">Hubungi Kami</div>
-        <div class="step-desc">Chat via WhatsApp untuk konfirmasi ketersediaan, tanyakan detail, dan dapatkan penawaran terbaik.</div>
-      </div>
-      <div class="step-card fade-in fade-in-delay-2">
-        <div class="step-num">03</div>
-        <div class="step-icon">📝</div>
-        <div class="step-title">Booking & Bayar DP</div>
-        <div class="step-desc">Tanda tangani perjanjian sewa sederhana dan bayar DP untuk mengamankan jadwal Anda.</div>
-      </div>
-      <div class="step-card fade-in fade-in-delay-3">
-        <div class="step-num">04</div>
-        <div class="step-icon">🚀</div>
-        <div class="step-title">Ambil Barang</div>
-        <div class="step-desc">Customer datang mengambil barang dan lampu siap digunakan untuk acara Anda.</div>
-      </div>
-    </div>
-  </div>
-</section>
+  <script>
+    const products = [
+      { id: 1, name: "Halogen 500 watt", cat: "stage", emoji: "🔦", image: "resource/sorot_500.jpeg", spec: "Halogen · 500W · Cahaya Kuning", price: 30000, unit: "/hari", available: true },
+      { id: 2, name: "Led 100 watt", cat: "stage", emoji: "💡", image: "resource/sorot_100.jpeg", spec: "LED · 100W · Cahaya Putih / Kuning", price: 25000, unit: "/hari", available: true },
+      { id: 3, name: "Led 50 watt", cat: "stage", emoji: "🌟", image: "resource/sorot_50.jpg", spec: "LED · 50W · Cahaya Putih / Kuning", price: 20000, unit: "/hari", available: true },
+      { id: 4, name: "Led 10 watt", cat: "ambient", emoji: "✨", image: "resource/sorot_10.webp", spec: "LED · 10W · Cahaya Kuning", price: 15000, unit: "/hari", available: true },
+      { id: 5, name: "Lampu Gantung 10 meter", cat: "ambient", emoji: "🪔", image: "resource/gantung.avif", spec: "Lampu Gantung · 10m · Cahaya Kuning", price: 30000, unit: "/hari", available: true },
+      { id: 6, name: "Tumblr", cat: "ambient", emoji: "🌈", image: "resource/tumblr.webp", spec: "10m · Cahaya Putih / Kuning", price: 15000, unit: "/hari", available: true },
+    ];
 
-<!-- KONTAK -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="contact-left">
-        <div class="section-header fade-in">
-          <div class="section-label">✦ Hubungi Kami</div>
-          <h2 class="section-title">Siap Bikin Acaramu<br>Makin Berkesan?</h2>
-          <p class="section-desc" style="text-align:left">Tim kami siap melayani setiap hari dari pukul 08.00 – 21.00 WIB. Hubungi sekarang, kami respons dalam hitungan menit.</p>
-        </div>
-        <div class="contact-cards fade-in">
-          <a href="https://api.whatsapp.com/send?phone=628995137097&text=Hallo%20kak%20mau%20tanya-tanya%20sewa%20lampu" class="contact-card">
-            <div class="contact-icon wa">📱</div>
-            <div>
-              <div class="contact-label">WhatsApp</div>
-              <div class="contact-val">0899-5137-097</div>
-            </div>
-          </a>
-          <a href="https://instagram.com/sewalampusorotjogja" class="contact-card">
-            <div class="contact-icon ig">📸</div>
-            <div>
-              <div class="contact-label">Instagram</div>
-              <div class="contact-val">@sewalampusorotjogja</div>
-            </div>
-          </a>
-        </div>
-      </div>
-      <div class="contact-right fade-in fade-in-delay-1">
-        <div class="form-group">
-          <label class="form-label" for="contactName">Nama Kamu</label>
-          <input class="form-input" id="contactName" placeholder="cth. Budi Santoso" type="text">
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="contactDate">Tanggal Acara</label>
-          <input class="form-input" id="contactDate" type="date">
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="contactNeeds">Kebutuhan Lighting</label>
-          <textarea class="form-textarea" id="contactNeeds" rows="3" placeholder="Ceritakan kebutuhan lighting acara kamu..."></textarea>
-        </div>
-        <button class="btn-wa" onclick="sendContactWhatsApp()">
-          💬 Kirim via WhatsApp
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
+    const catLabel = { all: 'Semua', stage: 'Panggung', studio: 'Studio', ambient: 'Dekorasi', special: 'Efek Khusus' };
+    let activeProduct = null;
 
-<!-- LOKASI -->
-<section id="location">
-  <div class="container">
-    <div class="section-header fade-in">
-      <div class="section-label" style="color:var(--gold2)">✦ Lokasi Kami</div>
-      <h2 class="section-title" style="color:var(--white)">Temukan Toko Kami</h2>
-      <p class="section-desc" style="color:rgba(255,255,255,0.45)">Datang langsung ke toko kami untuk melihat koleksi lampu dan berdiskusi dengan tim kami.</p>
-    </div>
-    <div class="map-wrapper fade-in">
-      <div id="map"></div>
-    </div>
-    <div class="map-info fade-in">
-      📍 Yogyakarta, Indonesia &nbsp;·&nbsp;
-      <a href="https://www.google.com/maps?q=-7.835793,110.402018" target="_blank" rel="noopener">Buka di Google Maps →</a>
-    </div>
-  </div>
-</section>
+    // State management
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let currentSort = 'default';
 
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-logo">Lumina<span>.</span></div>
-        <p class="footer-tagline">Solusi lighting untuk acara, produksi, dan studio. Berbasis di Yogyakarta.</p>
-      </div>
-      <div>
-        <div class="footer-col-title">Navigasi</div>
-        <div class="footer-links">
-          <a href="#catalog">Produk</a>
-          <a href="#how">Cara Sewa</a>
-          <a href="#contact">Kontak</a>
-          <a href="#location">Lokasi</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-col-title">Kategori</div>
-        <div class="footer-links">
-          <a href="#">Lighting Panggung</a>
-          <a href="#">Lampu Studio</a>
-          <a href="#">Dekorasi Ambient</a>
-          <a href="#">Efek Khusus</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-col-title">Informasi</div>
-        <div class="footer-links">
-          <a href="#">Kebijakan Sewa</a>
-          <a href="#">Pertanyaan Umum</a>
-          <a href="#">Syarat & Ketentuan</a>
-          <a href="#">Kebijakan Privasi</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2025 Lumina Rental. Seluruh hak cipta dilindungi.</div>
-      <div>Yogyakarta, Indonesia</div>
-    </div>
-  </div>
-</footer>
+    function fmt(n) { return 'Rp ' + n.toLocaleString('id-ID') }
 
-<!-- MODAL DETAIL PRODUK -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-  <div class="modal" id="modal">
-    <button class="modal-close" onclick="closeModalBtn()">✕</button>
-    <div class="modal-grid" id="modalGrid">
-      <div class="modal-gallery" id="modalGallery">
-        <div class="modal-gallery-glow"></div>
-        <div style="position:relative;z-index:1;font-size:5rem" id="modalEmoji">💡</div>
-      </div>
-      <div class="modal-info">
-        <div class="modal-cat" id="modalCat"></div>
-        <h2 class="modal-name" id="modalName"></h2>
-        <div class="modal-badge" id="modalBadge"></div>
-        <div class="modal-specs" id="modalSpecs"></div>
-        <div class="modal-price-box">
-          <div class="modal-price-label">Harga Sewa</div>
-          <div class="modal-price" id="modalPrice"></div>
-        </div>
-        <div class="modal-btns">
-          <button class="btn-wa" onclick="orderWhatsApp()">💬 Pesan via WhatsApp</button>
-          <button class="btn-outline-dark" onclick="closeModalBtn()">← Kembali ke Katalog</button>
-        </div>
-      </div>
-    </div>
-    <div class="related-section">
-      <div class="related-title">Produk Serupa</div>
-      <div class="related-grid" id="relatedGrid"></div>
-    </div>
-  </div>
-</div>
+    // Favorites management
+    function getFavorites() {
+      try {
+        return JSON.parse(localStorage.getItem('lumina_favs')) || [];
+      } catch (e) {
+        return [];
+      }
+    }
 
-<script>
-const products=[
-  {id:1,name:"Halogen 500 watt",cat:"stage",emoji:"🔦",image:"resource/sorot_500.jpeg",spec:"Halogen · 500W · Cahaya Kuning",price:30000,unit:"/hari",available:true},
-  {id:2,name:"Led 100 watt",cat:"stage",emoji:"💡",image:"resource/sorot_100.jpeg",spec:"LED · 100W · Cahaya Putih / Kuning",price:25000,unit:"/hari",available:true},
-  {id:3,name:"Led 50 watt",cat:"stage",emoji:"🌟",image:"resource/sorot_50.jpg",spec:"LED · 50W · Cahaya Putih / Kuning",price:20000,unit:"/hari",available:true},
-  {id:4,name:"Led 10 watt",cat:"ambient",emoji:"✨",image:"resource/sorot_10.webp",spec:"LED · 10W · Cahaya Kuning",price:15000,unit:"/hari",available:true},
-  {id:5,name:"Lampu Gantung 10 meter",cat:"ambient",emoji:"🪔",image:"resource/gantung.avif",spec:"Lampu Gantung · 10m · Cahaya Kuning",price:30000,unit:"/hari",available:true},
-  {id:6,name:"Tumblr",cat:"ambient",emoji:"🌈",image:"resource/tumblr.webp",spec:"10m · Cahaya Putih / Kuning",price:15000,unit:"/hari",available:true},
-];
+    function isProductFavorite(id) {
+      return getFavorites().includes(id);
+    }
 
-const catLabel={all:'Semua',stage:'Panggung',studio:'Studio',ambient:'Dekorasi',special:'Efek Khusus'};
-let activeProduct=null;
+    function toggleFavorite(id, event) {
+      if (event) event.stopPropagation();
+      let favs = getFavorites();
+      if (favs.includes(id)) {
+        favs = favs.filter(x => x !== id);
+      } else {
+        favs.push(id);
+      }
+      localStorage.setItem('lumina_favs', JSON.stringify(favs));
+      updateCatalog();
+    }
 
-// State management
-let currentCategory='all';
-let searchQuery='';
-let currentSort='default';
+    // Render dynamic tabs
+    function renderTabs() {
+      const tabsContainer = document.getElementById('catalogTabs');
+      if (!tabsContainer) return;
+      const categories = ['all', ...new Set(products.map(p => p.cat))];
+      tabsContainer.innerHTML = categories.map(cat => {
+        const label = catLabel[cat] || cat;
+        const isActive = cat === currentCategory ? 'active' : '';
+        return `<button class="tab-btn ${isActive}" onclick="filterProducts('${cat}',this)">${label}</button>`;
+      }).join('');
+    }
 
-function fmt(n){return'Rp '+n.toLocaleString('id-ID')}
-
-// Favorites management
-function getFavorites(){
-  try{
-    return JSON.parse(localStorage.getItem('lumina_favs'))||[];
-  }catch(e){
-    return [];
-  }
-}
-
-function isProductFavorite(id){
-  return getFavorites().includes(id);
-}
-
-function toggleFavorite(id,event){
-  if(event)event.stopPropagation();
-  let favs=getFavorites();
-  if(favs.includes(id)){
-    favs=favs.filter(x=>x!==id);
-  }else{
-    favs.push(id);
-  }
-  localStorage.setItem('lumina_favs',JSON.stringify(favs));
-  updateCatalog();
-}
-
-// Render dynamic tabs
-function renderTabs(){
-  const tabsContainer=document.getElementById('catalogTabs');
-  if(!tabsContainer)return;
-  const categories=['all',...new Set(products.map(p=>p.cat))];
-  tabsContainer.innerHTML=categories.map(cat=>{
-    const label=catLabel[cat]||cat;
-    const isActive=cat===currentCategory?'active':'';
-    return`<button class="tab-btn ${isActive}" onclick="filterProducts('${cat}',this)">${label}</button>`;
-  }).join('');
-}
-
-function renderCards(arr){
-  const grid=document.getElementById('productsGrid');
-  if(!grid)return;
-  if(arr.length===0){
-    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--text3);font-weight:500;">Tidak ada produk yang cocok dengan pencarian Anda.</div>`;
-    return;
-  }
-  grid.innerHTML=arr.map(p=>{
-    const isFav=isProductFavorite(p.id);
-    return`
+    function renderCards(arr) {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) return;
+      if (arr.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--text3);font-weight:500;">Tidak ada produk yang cocok dengan pencarian Anda.</div>`;
+        return;
+      }
+      grid.innerHTML = arr.map(p => {
+        const isFav = isProductFavorite(p.id);
+        return `
     <div class="product-card fade-in" onclick="openModal(${p.id})">
       <div class="card-img-wrap">
         <img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;background:var(--white);">
-        <div class="card-badge ${p.available?'badge-available':'badge-rented'}">${p.available?'✓ Tersedia':'● Disewa'}</div>
-        <button class="card-fav ${isFav?'active':''}" onclick="toggleFavorite(${p.id},event)" aria-label="Simpan">${isFav?'♥':'♡'}</button>
+        <div class="card-badge ${p.available ? 'badge-available' : 'badge-rented'}">${p.available ? '✓ Tersedia' : '● Disewa'}</div>
+        <button class="card-fav ${isFav ? 'active' : ''}" onclick="toggleFavorite(${p.id},event)" aria-label="Simpan">${isFav ? '♥' : '♡'}</button>
       </div>
       <div class="card-body">
-        <div class="card-cat">${catLabel[p.cat]||p.cat}</div>
+        <div class="card-cat">${catLabel[p.cat] || p.cat}</div>
         <div class="card-name">${p.name}</div>
         <div class="card-spec">${p.spec}</div>
         <div class="card-footer">
@@ -847,153 +1897,143 @@ function renderCards(arr){
       </div>
     </div>
   `}).join('');
-  observeFadeIns();
-}
+      observeFadeIns();
+    }
 
-function updateCatalog(){
-  // 1. Filter by category
-  let result=currentCategory==='all'?[...products]:products.filter(p=>p.cat===currentCategory);
+    function updateCatalog() {
+      // 1. Filter by category
+      let result = currentCategory === 'all' ? [...products] : products.filter(p => p.cat === currentCategory);
 
-  // 2. Filter by search query
-  if(searchQuery.trim()!==''){
-    const q=searchQuery.toLowerCase();
-    result=result.filter(p=>p.name.toLowerCase().includes(q)||p.spec.toLowerCase().includes(q));
-  }
+      // 2. Filter by search query
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase();
+        result = result.filter(p => p.name.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q));
+      }
 
-  // 3. Sort
-  if(currentSort==='price-asc') result.sort((a,b)=>a.price-b.price);
-  else if(currentSort==='price-desc') result.sort((a,b)=>b.price-a.price);
-  else if(currentSort==='name') result.sort((a,b)=>a.name.localeCompare(b.name));
-  
-  renderCards(result);
-}
+      // 3. Sort
+      if (currentSort === 'price-asc') result.sort((a, b) => a.price - b.price);
+      else if (currentSort === 'price-desc') result.sort((a, b) => b.price - a.price);
+      else if (currentSort === 'name') result.sort((a, b) => a.name.localeCompare(b.name));
 
-function filterProducts(cat,btn){
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  currentCategory=cat;
-  updateCatalog();
-}
+      renderCards(result);
+    }
 
-function handleSearch(val){
-  searchQuery=val;
-  updateCatalog();
-}
+    function filterProducts(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      currentCategory = cat;
+      updateCatalog();
+    }
 
-function sortProducts(val){
-  currentSort=val;
-  updateCatalog();
-}
+    function handleSearch(val) {
+      searchQuery = val;
+      updateCatalog();
+    }
 
-function openModal(id){
-  const p=products.find(x=>x.id===id);
-  if(!p)return;
-  activeProduct=p;
-  document.getElementById('modalEmoji').innerHTML=`<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;border-radius:8px;">`;
-  document.getElementById('modalCat').textContent=(catLabel[p.cat]||p.cat).toUpperCase();
-  document.getElementById('modalName').textContent=p.name;
-  const badge=document.getElementById('modalBadge');
-  badge.textContent=p.available?'✓ Tersedia Sekarang':'● Sedang Disewa';
-  badge.className='modal-badge '+(p.available?'badge-available':'badge-rented');
-  document.getElementById('modalSpecs').innerHTML=`
+    function sortProducts(val) {
+      currentSort = val;
+      updateCatalog();
+    }
+
+    function openModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      activeProduct = p;
+      document.getElementById('modalEmoji').innerHTML = `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;border-radius:8px;">`;
+      document.getElementById('modalCat').textContent = (catLabel[p.cat] || p.cat).toUpperCase();
+      document.getElementById('modalName').textContent = p.name;
+      const badge = document.getElementById('modalBadge');
+      badge.textContent = p.available ? '✓ Tersedia Sekarang' : '● Sedang Disewa';
+      badge.className = 'modal-badge ' + (p.available ? 'badge-available' : 'badge-rented');
+      document.getElementById('modalSpecs').innerHTML = `
     <div class="modal-spec-row"><span class="spec-key">Spesifikasi</span><span class="spec-val">${p.spec}</span></div>
-    <div class="modal-spec-row"><span class="spec-key">Kategori</span><span class="spec-val">${catLabel[p.cat]||p.cat}</span></div>
-    <div class="modal-spec-row"><span class="spec-key">Minimal Sewa</span><span class="spec-val">1 Hari</span></div>
-    <div class="modal-spec-row"><span class="spec-key">Uang Muka (DP)</span><span class="spec-val">30% dari total</span></div>
+    <div class="modal-spec-row"><span class="spec-key">Kategori</span><span class="spec-val">${catLabel[p.cat] || p.cat}</span></div>
+    <div class="modal-spec-row"><span class="spec-key">Minimal Sewa</span><span class="spec-val">Cuma 1 Hari</span></div>
+    <div class="modal-spec-row"><span class="spec-key">DP Booking</span><span class="spec-val">30% aja dari total</span></div>
   `;
-  document.getElementById('modalPrice').innerHTML=`${fmt(p.price)}<small>${p.unit}</small>`;
-  const related=products.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3);
-  document.getElementById('relatedGrid').innerHTML=related.map(r=>`
+      document.getElementById('modalPrice').innerHTML = `${fmt(p.price)}<small>${p.unit}</small>`;
+      const related = products.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 3);
+      document.getElementById('relatedGrid').innerHTML = related.map(r => `
     <div class="related-card" onclick="openModal(${r.id})">
       <div class="related-emoji"><img src="${r.image}" alt="${r.name}" style="width:50px;height:50px;object-fit:contain;"></div>
       <div class="related-name">${r.name}</div>
       <div class="related-price">${fmt(r.price)}${r.unit}</div>
     </div>
   `).join('');
-  document.getElementById('modalOverlay').classList.add('open');
-  document.body.style.overflow='hidden';
-}
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
 
-function closeModal(e){if(e.target===document.getElementById('modalOverlay'))closeModalBtn()}
-function closeModalBtn(){
-  document.getElementById('modalOverlay').classList.remove('open');
-  document.body.style.overflow='';
-}
-function orderWhatsApp(){
-  if(!activeProduct)return;
-  const msg=encodeURIComponent(`Halo kak! Saya ingin menyewa *${activeProduct.name}*\nMohon info ketersediaan dan detail booking ya. Terima kasih!`);
-  window.open('https://api.whatsapp.com/send?phone=628995137097&text='+msg);
-}
-function sendContactWhatsApp(){
-  const nama=document.getElementById('contactName').value.trim();
-  const date=document.getElementById('contactDate').value.trim();
-  const needs=document.getElementById('contactNeeds').value.trim();
-  if(!nama||!date||!needs){
-    alert('⚠️ Mohon isi semua kolom terlebih dahulu (Nama, Tanggal, dan Kebutuhan Lighting)');
-    return;
-  }
-  const msg=encodeURIComponent(`halo kak saya ${nama}, mau tanya ${needs} untuk tanggal ${date}`);
-  window.open('https://api.whatsapp.com/send?phone=628995137097&text='+msg);
-}
-function toggleMenu(){
-  document.getElementById('mobileMenu').classList.toggle('open');
-}
+    function closeModal(e) { if (e.target === document.getElementById('modalOverlay')) closeModalBtn() }
+    function closeModalBtn() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function orderWhatsApp() {
+      if (!activeProduct) return;
+      const msg = encodeURIComponent(`Halo kak! Aku mau sewa *${activeProduct.name}* nih.\nBoleh minta info ketersediaannya buat tanggal acaraku? Makasih ya!`);
+      window.open('https://api.whatsapp.com/send?phone=628995137097&text=' + msg);
+    }
+    function sendContactWhatsApp() {
+      const nama = document.getElementById('contactName').value.trim();
+      const date = document.getElementById('contactDate').value.trim();
+      const needs = document.getElementById('contactNeeds').value.trim();
+      if (!nama || !date || !needs) {
+        alert('⚠️ Eh, jangan lupa isi semua kolomnya ya (Nama, Tanggal, dan Kebutuhan Lighting) biar kita bisa bantu cepet!');
+        return;
+      }
+      const msg = encodeURIComponent(`Halo kak! Aku ${nama}, mau nanya soal lighting buat acara tanggal ${date}.\nKebutuhanku: ${needs}.\nBoleh minta infonya kak?`);
+      window.open('https://api.whatsapp.com/send?phone=628995137097&text=' + msg);
+    }
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
 
-window.addEventListener('scroll',()=>{
-  const nav=document.getElementById('navbar');
-  if(window.scrollY>60) nav.classList.add('scrolled');
-  else nav.classList.remove('scrolled');
-});
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 60) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
 
-function observeFadeIns(){
-  document.querySelectorAll('.fade-in:not(.visible)').forEach(el=>{
-    const obs=new IntersectionObserver(entries=>{
-      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
-    },{threshold:0.12});
-    obs.observe(el);
-  });
-}
-observeFadeIns();
+    function observeFadeIns() {
+      document.querySelectorAll('.fade-in:not(.visible)').forEach(el => {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target) } });
+        }, { threshold: 0.12 });
+        obs.observe(el);
+      });
+    }
+    observeFadeIns();
 
-function animateCounters(){
-  document.querySelectorAll('[data-count]').forEach(el=>{
-    const target=+el.dataset.count;
-    let cur=0;
-    const step=target/50;
-    const t=setInterval(()=>{
-      cur=Math.min(cur+step,target);
-      el.textContent=(cur<target?Math.floor(cur):target)+'+';
-      if(cur>=target)clearInterval(t);
-    },30);
-  });
-}
-const heroObs=new IntersectionObserver(entries=>{
-  if(entries[0].isIntersecting){animateCounters();heroObs.disconnect()}
-});
-heroObs.observe(document.getElementById('hero'));
 
-renderTabs();
-updateCatalog();
-// Prevent choosing past dates in contact date input
-const today = new Date().toISOString().split('T')[0];
-const dateInput = document.getElementById('contactDate');
-if(dateInput) dateInput.min = today;
-</script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const map=L.map('map',{scrollWheelZoom:false}).setView([-7.835793,110.402018],16);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
-  attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  subdomains: 'abcd',
-  maxZoom:20
-}).addTo(map);
-const icon=L.divIcon({
-  html:'<div style="background:#C9A84C;width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.4)"></div>',
-  iconSize:[16,16],iconAnchor:[8,8],className:''
-});
-L.marker([-7.835793,110.402018],{icon}).addTo(map)
-  .bindPopup('<b style="font-family:sans-serif">Sewa Lampu Sorot Jogja</b><br><span style="font-size:0.8rem;color:#666">Yogyakarta, Indonesia</span>')
-  .openPopup();
-</script>
-</body>
+
+    renderTabs();
+    updateCatalog();
+    // Prevent choosing past dates in contact date input
+    const today = new Date().toISOString().split('T')[0];
+    const dateInput = document.getElementById('contactDate');
+    if (dateInput) dateInput.min = today;
+
+    // Auto-update footer year
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map', { scrollWheelZoom: false }).setView([-7.835793, 110.402018], 16);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      subdomains: 'abcd',
+      maxZoom: 20
+    }).addTo(map);
+    const icon = L.divIcon({
+      html: '<div style="background:#C9A84C;width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.4)"></div>',
+      iconSize: [16, 16], iconAnchor: [8, 8], className: ''
+    });
+    L.marker([-7.835793, 110.402018], { icon }).addTo(map)
+      .bindPopup('<b style="font-family:sans-serif">Sewa Lampu Sorot Jogja</b><br><span style="font-size:0.8rem;color:#666">Yogyakarta, Indonesia</span>')
+      .openPopup();
+  </script>
+  </body>
+
 </html>
