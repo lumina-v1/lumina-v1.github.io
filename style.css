@@ -680,6 +680,52 @@
       outline: none
     }
 
+    .date-range-picker {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      border: 1px solid var(--cream3);
+      border-radius: 50px;
+      padding: 0.25rem 1rem;
+      transition: var(--transition);
+    }
+
+    .date-range-picker:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15);
+    }
+
+    .date-field {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .date-field input[type="date"] {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text2);
+      outline: none;
+      cursor: pointer;
+      padding: 0.25rem 0;
+    }
+
+    .date-separator {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text3);
+      padding: 0 0.25rem;
+    }
+
+    .date-icon {
+      font-size: 0.85rem;
+      color: var(--text3);
+    }
+
     .products-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1612,6 +1658,16 @@
       .search-input,
       .sort-select {
         width: 100% !important;
+      }
+
+      .date-range-picker {
+        width: 100% !important;
+        justify-content: space-between;
+        padding: 0.4rem 1rem;
+      }
+
+      .date-field input[type="date"] {
+        font-size: 0.75rem;
       }
 
       .contact-right {

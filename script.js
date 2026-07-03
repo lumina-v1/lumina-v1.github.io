@@ -141,15 +141,76 @@ const products = [
       if (e.target === document.getElementById('cartOverlay')) toggleCartModal();
     }
 
+    function fmtDate(dateStr) {
+      if (!dateStr) return '';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const day = parseInt(parts[2], 10);
+      const month = months[parseInt(parts[1], 10) - 1];
+      const year = parts[0];
+      return `${day} ${month} ${year}`;
+    }
+
+    function handleDateChange() {
+      const startInput = document.getElementById('startDate');
+      const endInput = document.getElementById('endDate');
+      if (!startInput || !endInput) return;
+
+      const startVal = startInput.value;
+      const endVal = endInput.value;
+      if (!startVal || !endVal) return;
+
+      const start = new Date(startVal);
+      const end = new Date(endVal);
+
+      if (end < start) {
+        const nextDay = new Date(start);
+        nextDay.setDate(start.getDate() + 1);
+        endInput.value = nextDay.toISOString().split('T')[0];
+        handleDateChange();
+        return;
+      }
+
+      endInput.min = startVal;
+
+      const diffTime = end - start;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      currentDuration = diffDays === 0 ? 1 : diffDays;
+
+      updateCatalog();
+      updateCartUI();
+    }
+
     function orderWhatsApp() {
       if (!activeProduct) return;
-      const msg = encodeURIComponent(`Halo kak! Aku mau sewa *${activeProduct.name}* untuk durasi ${currentDuration} hari nih.\nBoleh minta info ketersediaannya buat tanggal acaraku? Makasih ya!`);
+      const startVal = document.getElementById('startDate') ? document.getElementById('startDate').value : '';
+      const endVal = document.getElementById('endDate') ? document.getElementById('endDate').value : '';
+      
+      let dateInfo = '';
+      if (startVal && endVal) {
+        dateInfo = `untuk tanggal *${fmtDate(startVal)} s/d ${fmtDate(endVal)}* (${currentDuration} hari)`;
+      } else {
+        dateInfo = `untuk durasi *${currentDuration} hari*`;
+      }
+      
+      const msg = encodeURIComponent(`Halo kak! Aku mau sewa *${activeProduct.name}* ${dateInfo} nih.\nBoleh minta info ketersediaannya kak? Makasih ya!`);
       window.open('https://api.whatsapp.com/send?phone=628995137097&text=' + msg);
     }
 
     function checkoutWhatsApp() {
       if (cart.length === 0) return;
-      let msg = `Halo kak! Aku mau nyewa lighting untuk durasi *${currentDuration} hari* nih.\n\n*Daftar Pesanan:*\n`;
+      const startVal = document.getElementById('startDate') ? document.getElementById('startDate').value : '';
+      const endVal = document.getElementById('endDate') ? document.getElementById('endDate').value : '';
+      
+      let dateInfo = '';
+      if (startVal && endVal) {
+        dateInfo = `tanggal *${fmtDate(startVal)} s/d ${fmtDate(endVal)}* (${currentDuration} hari)`;
+      } else {
+        dateInfo = `durasi *${currentDuration} hari*`;
+      }
+
+      let msg = `Halo kak! Aku mau nyewa lighting untuk ${dateInfo} nih.\n\n*Daftar Pesanan:*\n`;
       let total = 0;
       cart.forEach((item, idx) => {
         const p = products.find(x => x.id === item.id);
@@ -159,11 +220,6 @@ const products = [
       });
       msg += `\n*Total Estimasi:* ${fmt(total)}\n\nBoleh minta info ketersediaannya untuk tanggal acaraku?`;
       window.open('https://api.whatsapp.com/send?phone=628995137097&text=' + encodeURIComponent(msg));
-    }
-
-    function changeDuration(val) {
-      currentDuration = parseInt(val);
-      updateCatalog();
     }
 
     // Favorites management
@@ -349,7 +405,24 @@ const products = [
 
     renderTabs();
     updateCatalog();
-    // Prevent choosing past dates in contact date input
+
+    // Inisialisasi Date Range Picker
+    const startDateInput = document.getElementById('startDate');
+    const endDateInput = document.getElementById('endDate');
+    if (startDateInput && endDateInput) {
+      const todayStr = new Date().toISOString().split('T')[0];
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowStr = tomorrow.toISOString().split('T')[0];
+
+      startDateInput.value = todayStr;
+      startDateInput.min = todayStr;
+      endDateInput.value = tomorrowStr;
+      endDateInput.min = todayStr;
+      
+      handleDateChange();
+    }
+
     const today = new Date().toISOString().split('T')[0];
     const dateInput = document.getElementById('contactDate');
     if (dateInput) dateInput.min = today;

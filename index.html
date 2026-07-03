@@ -96,12 +96,17 @@
             <input type="text" class="search-input" placeholder="Cari lampu..." oninput="handleSearch(this.value)"
               aria-label="Cari lampu">
           </div>
-          <select class="sort-select" onchange="changeDuration(this.value)" aria-label="Durasi sewa">
-            <option value="1">Sewa 1 Hari</option>
-            <option value="2">Sewa 2 Hari</option>
-            <option value="3">Sewa 3 Hari</option>
-            <option value="7">Sewa 1 Minggu</option>
-          </select>
+          <div class="date-range-picker">
+            <div class="date-field">
+              <span class="date-icon">📅</span>
+              <input type="date" id="startDate" onchange="handleDateChange()" aria-label="Tanggal Mulai">
+            </div>
+            <span class="date-separator">s/d</span>
+            <div class="date-field">
+              <span class="date-icon">📅</span>
+              <input type="date" id="endDate" onchange="handleDateChange()" aria-label="Tanggal Selesai">
+            </div>
+          </div>
           <select class="sort-select" onchange="sortProducts(this.value)" aria-label="Urutkan produk">
             <option value="default">Urutkan: Paling Favorit</option>
             <option value="price-asc">Harga: Paling Murah</option>
