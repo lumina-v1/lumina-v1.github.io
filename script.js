@@ -324,7 +324,9 @@ const products = [
       window.open('https://api.whatsapp.com/send?phone=628995137097&text=' + msg);
     }
     function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
     }
 
     window.addEventListener('scroll', () => {
